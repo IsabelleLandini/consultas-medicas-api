@@ -11,5 +11,5 @@ class ProfessionalSerializer(serializers.ModelSerializer):
             "social_name",
             "profession",
             "address",
-            "contact",    
+            "contact",   
         )

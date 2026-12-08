@@ -1,9 +1,12 @@
+import logging
+
 from rest_framework.exceptions import ValidationError
 from rest_framework.viewsets import ModelViewSet
 
 from .models import Appointment
 from .serializers import AppointmentSerializer
 
+logger = logging.getLogger(__name__)
 
 class AppointmentViewSet(ModelViewSet):
     queryset = Appointment.objects.all()
@@ -29,4 +32,30 @@ class AppointmentViewSet(ModelViewSet):
             queryset = queryset.filter(professional_id=professional_id)
 
         return queryset
-    
+
+    def perform_create(self, serializer):
+        appointment = serializer.save()
+        logger.info(
+            "Consulta cadastrada. ID: %s | Profissional ID: %s",
+            appointment.id,
+            appointment.professional_id,    
+        )
+
+    def perform_update(self, serializer):
+        appointment = serializer.save()
+        logger.info(
+            "Consulta atualizada. ID: %s | Profissional ID: %s",
+            appointment.id,
+            appointment.professional_id,    
+        )
+
+    def perform_destroy(self, instance):
+        appointment_id = instance.id
+        professional_id = instance.professional_id
+        instance.delete()
+        logger.info(
+            "Consulta excluída. ID: %s | Profissional ID: %s",
+            appointment_id,
+            professional_id    
+        )
+        

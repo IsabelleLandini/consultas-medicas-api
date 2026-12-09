@@ -23,7 +23,7 @@ jobs:
             --health-cmd "pg_isready -U postgres -d consultas_medicas"
             --health-interval 10s
             --health-timeout 5s
-            --health-retries 5s
+            --health-retries 5
 
     env:
         SECRET_KEY: ci-secret-key-not-for-production

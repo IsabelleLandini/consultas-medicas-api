@@ -47,7 +47,7 @@ jobs:
         - name: Instalar Poetry
           run: pip install poetry==2.2.1
         
-        - name: Instalar dependêncis
+        - name: Instalar dependências
           run: poetry install --no-root
 
         - name: Verificar qualidade do código com Ruff
@@ -56,3 +56,8 @@ jobs:
         - name: Executar testes automatizados
           run: poetry run python manage.py test
 
+        - name: Build da imagem Docker
+          run: docker build -t consultas-medicas-api:ci .
+
+        - name: Validar configuração do Django
+          run: poetry run python manage.py check

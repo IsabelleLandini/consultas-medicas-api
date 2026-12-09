@@ -48,7 +48,7 @@ jobs:
           run: pip install poetry==2.2.1
         
         - name: Instalar dependêncis
-          run: poetry install
+          run: poetry install --no-root
 
         - name: Verificar qualidade do código com Ruff
           run: poetry run ruff check .

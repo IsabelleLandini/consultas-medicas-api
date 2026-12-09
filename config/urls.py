@@ -1,20 +1,20 @@
+from typing import ClassVar
+
 from django.contrib import admin
 from django.urls import include, path
-
 from drf_spectacular.utils import extend_schema
 from drf_spectacular.views import (
     SpectacularAPIView,
     SpectacularRedocView,
     SpectacularSwaggerView,
 )
-
 from rest_framework.authtoken.views import ObtainAuthToken
 from rest_framework.permissions import AllowAny
 
 
 class PublicObtainAuthToken(ObtainAuthToken):
-    authentication_classes = []
-    permission_classes = [AllowAny]
+    authentication_classes: ClassVar[list] = []
+    permission_classes: ClassVar[list] = [AllowAny]
 
     @extend_schema(auth=[])
     def post(self, request, *args, **kwargs):

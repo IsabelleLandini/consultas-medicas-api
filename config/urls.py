@@ -9,7 +9,9 @@ from drf_spectacular.views import (
     SpectacularSwaggerView,
 )
 from rest_framework.authtoken.views import ObtainAuthToken
+from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import AllowAny
+from rest_framework.response import Response
 
 
 class PublicObtainAuthToken(ObtainAuthToken):
@@ -20,7 +22,21 @@ class PublicObtainAuthToken(ObtainAuthToken):
     def post(self, request, *args, **kwargs):
         return super().post(request, *args, **kwargs)
 
+
+@api_view(["GET"])
+@permission_classes([AllowAny])
+def api_root(request):
+    return Response(
+        {
+            "message": "API de Gerenciamento de Consultas Médicas",
+            "status": "online",
+            "documentation": "/api/docs/",    
+        }    
+    )
+
+
 urlpatterns = [
+    path("", api_root, name="api_root"),
     path('admin/', admin.site.urls),
 
     # Rotas da API

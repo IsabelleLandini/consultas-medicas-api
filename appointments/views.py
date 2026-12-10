@@ -9,10 +9,16 @@ from .serializers import AppointmentSerializer
 logger = logging.getLogger(__name__)
 
 class AppointmentViewSet(ModelViewSet):
+    """Gerencia as operações CRUD das consultas médicas."""
     queryset = Appointment.objects.all()
     serializer_class = AppointmentSerializer
 
     def get_queryset(self):
+        """
+        Retorna as consultas cadastradas, com filtro opcional por profissional.
+
+        Valida o ID informado antes de aplicar o filtro.
+        """
         queryset = super().get_queryset()
         professional_id = self.request.query_params.get("professional_id")
 

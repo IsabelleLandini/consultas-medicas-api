@@ -8,6 +8,7 @@ from .serializers import ProfessionalSerializer
 logger = logging.getLogger(__name__)
 
 class ProfessionalViewSet(ModelViewSet):
+    """Gerencia as operações CRUD dos profissionais."""
     queryset = Professional.objects.all()
     serializer_class = ProfessionalSerializer
 
@@ -21,7 +22,7 @@ class ProfessionalViewSet(ModelViewSet):
     def perform_update(self, serializer):
         professional = serializer.save()
         logger.info(
-            "Profissional atualido. ID: %s",
+            "Profissional atualizado. ID: %s",
             professional.id
         )
 

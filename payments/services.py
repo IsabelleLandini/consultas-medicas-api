@@ -10,7 +10,9 @@ def create_payment(
     professional_wallet_id: str,
     professional_percentage: Decimal = Decimal(80),
 ) -> Payment:
-    """Cria um pagamento e persiste os valores retornados pelo gateway."""
+    """
+    Cria um pagamento, processa o split pelo gateway e persiste os valores.
+    """
 
     gateway = AsaasMockGateway()
 

@@ -11,11 +11,13 @@ from payments.services import create_payment
 
 
 class PaymentCreateView(generics.CreateAPIView):
+    """Gerencia a criação de pagamentos para consultas médicas."""
     queryset = Payment.objects.all()
     serializer_class = PaymentSerializer
     permission_classes: ClassVar[list] = [IsAuthenticated]
 
     def create(self, request, *args, **kwargs):
+        """Valida os dados e cria um pagamento para a consulta informada."""
         serializer = self.get_serializer(data=request.data)
         serializer.is_valid(raise_exception=True)
 

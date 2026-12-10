@@ -15,6 +15,9 @@ class ProfessionalSerializer(serializers.ModelSerializer):
         )
 
     def validate(self, attrs):
+        """
+        Remove espaços extras e valida os campos de texto obrigatórios.
+        """
         for field in ("social_name", "profession", "address", "contact"):
             value = attrs.get(field)
 

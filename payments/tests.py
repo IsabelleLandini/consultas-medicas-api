@@ -12,6 +12,7 @@ from professionals.models import Professional
 
 
 class AsaasMockGatewayTests(SimpleTestCase):
+    """Testa as regras de cobrança e split do gateway simulado."""
     def setUp(self):
         self.gateway = AsaasMockGateway()
         self.amount = Decimal("200.00")
@@ -30,6 +31,7 @@ class AsaasMockGatewayTests(SimpleTestCase):
         self.assertEqual(payment["amount"], Decimal("200.00"))
 
     def test_calculate_fee_and_split_correctly(self):
+        """Verifica o cálculo da tarifa e a divisão dos valores."""
         payment = self.gateway.create_payment(
             amount=self.amount,
             professional_wallet_id=self.wallet_id,
@@ -48,6 +50,7 @@ class AsaasMockGatewayTests(SimpleTestCase):
         )
 
     def test_split_amounts_sum_to_net_amount(self):
+        """Verifica se a soma do split corresponde ao valor líquido."""
         payment = self.gateway.create_payment(
             amount=self.amount,
             professional_wallet_id=self.wallet_id,
@@ -81,6 +84,7 @@ class AsaasMockGatewayTests(SimpleTestCase):
             )
 
     def test_reject_invalid_percentage(self):
+        """Verifica se percentuais fora do intervalo permitido são rejeitados."""
         with self.assertRaisesMessage(
             ValueError, "O percentual deve estar entre 0 e 100."
         ):
@@ -110,6 +114,7 @@ class AsaasMockGatewayTests(SimpleTestCase):
 
 
 class PaymentModelTests(TestCase):
+    """Testa o comportamento do modelo de pagamentos."""
     def test_payment_string_representation(self):
         professional = Professional.objects.create(
             social_name="Maria Silva",
@@ -138,6 +143,7 @@ class PaymentModelTests(TestCase):
 
 
 class PaymentServiceTests(TestCase):
+    """Testa a criação e persistência de pagamentos."""
     def setUp(self):
         self.professional = Professional.objects.create(
             social_name="Maria Silva",
@@ -166,6 +172,7 @@ class PaymentServiceTests(TestCase):
         self.assertTrue(payment.gateway_payment_id.startswith("mock_"))
 
     def test_persist_payment_split_correctly(self):
+        """Verifica se os valores da tarifa e do split são persistidos corretamente."""
         payment = create_payment(
             appointment=self.appointment,
             amount=self.amount,
@@ -185,6 +192,7 @@ class PaymentServiceTests(TestCase):
         self.assertEqual(payment.gateway_fee, Decimal("5.98"))
 
     def test_reject_invalid_amount(self):
+        """Verifica se um valor inválido impede a criação do pagamento."""
         with self.assertRaisesMessage(
             ValueError,
             "O valor da cobrança deve ser positivo.",
@@ -199,6 +207,7 @@ class PaymentServiceTests(TestCase):
 
 
 class PaymentAPITests(TestCase):
+    """Testa os endpoints de pagamento e suas regras de acesso."""
     def setUp(self):
         self.client = APIClient()
 
@@ -242,6 +251,7 @@ class PaymentAPITests(TestCase):
         self.assertEqual(Payment.objects.count(), 1)
 
     def test_reject_payment_without_authentication(self):
+        """Verifica se usuários não autenticados não conseguem criar pagamentos."""
         client = APIClient()
 
         response = client.post(

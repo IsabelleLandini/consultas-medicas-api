@@ -4,6 +4,7 @@ from typing import Any
 
 
 class PaymentGateway(ABC):
+    """Define a interface para integração com gateways de pagamento."""
     @abstractmethod
     def create_payment(
         self,

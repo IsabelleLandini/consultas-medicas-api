@@ -1,11 +1,12 @@
 from decimal import ROUND_HALF_UP, Decimal
-from typing import ClassVar
+from typing import Any, ClassVar
 from uuid import uuid4
 
 from .base import PaymentGateway
 
 
 class AsaasMockGateway(PaymentGateway):
+    """Implementa um gateway fictício para simular cobranças e split de pagamentos."""
     # Taxa fictícia para simular o gateway
     FEE_PERCENTAGE = Decimal("2.99")
 
@@ -17,6 +18,7 @@ class AsaasMockGateway(PaymentGateway):
     }
 
     def __init__(self, simulated_status: str = "PENDING"):
+        """Inicializa o gateway com um status de pagamento simulado."""
         if simulated_status not in self.VALID_STATUSES:
             raise ValueError("Status de pagamento inválido.")
 
@@ -27,7 +29,21 @@ class AsaasMockGateway(PaymentGateway):
         amount: Decimal,
         professional_wallet_id: str,
         professional_percentage: Decimal,
-    ) -> dict:
+    ) -> dict[str, Any]:
+        """
+        Simula a criação de uma cobrança e calcula a distribuição do valor.
+
+        Args:
+            amount: Valor bruto da cobrança.
+            professional_wallet_id: Identificador da carteira do profissional.
+            professional_percentage: Percentual destinado ao profissional.
+
+        Returns:
+            Dados simulados do pagamento, incluindo tarifa, valor líquido e split.
+
+        Raises:
+            ValueError: Quando os dados informados são inválidos.
+        """
         if amount <= 0:
             raise ValueError("O valor da cobrança deve ser positivo.")
 

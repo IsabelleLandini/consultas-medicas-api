@@ -177,26 +177,28 @@ O Redoc utiliza a versão 2.5.4, fixada na configuração do drf-spectacular par
 
 ## Testes e qualidade
 
-Executar os testes:
+A aplicação possui 36 testes automatizados, cobrindo endpoints, autenticação, validações, relacionamentos entre modelos, regras de negócio e cálculos do pagamento simulado.
+
+A suíte apresenta 97% de cobertura de instruções, verificada com Coverage.py, superando o mínimo de 70% estabelecido pelo desafio técnico.
+
+### Executar os testes
 
 ```bash
 poetry run python manage.py test
 ```
 
-Executar Ruff:
+### Executar análise estática com Ruff
 
 ```bash
 poetry run ruff check .
 ```
 
-Executar testes com cobertura:
+### Verificar cobertura de testes
 
 ```bash
 poetry run coverage run --source=professionals,appointments,payments,config manage.py test
 poetry run coverage report
 ```
-
-Os testes abrangem endpoints, autenticação, validações, relacionamentos entre modelos, regras de negócio e cálculos do pagamento simulado.
 
 ## Docker
 

@@ -52,9 +52,12 @@ jobs:
 
         - name: Verificar qualidade do código com Ruff
           run: poetry run ruff check .
+        
+        - name: Executar testes com cobertura
+          run: poetry run coverage run --source=professionals,appointments,payments,config manage.py test
 
-        - name: Executar testes automatizados
-          run: poetry run python manage.py test
+        - name: Verificar cobertura mínima de 70%
+          run: poetry run coverage report --fail-under=70
 
         - name: Build da imagem Docker
           run: docker build -t consultas-medicas-api:ci .

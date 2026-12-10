@@ -187,6 +187,7 @@ SPECTACULAR_SETTINGS = {
     "DESCRIPTION": "API REST  para gerenciamento de profissionais e consultas médicas.",
     "VERSION": "1.0.0",
     "SERVE_INCLUDE_SCHEMA": False,
+    'REDOC_DIST': 'https://cdn.jsdelivr.net/npm/redoc@2.5.4',
 }
 
 LOGGING = {

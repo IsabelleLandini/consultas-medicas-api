@@ -6,8 +6,7 @@ Projeto desenvolvido como desafio técnico, com foco em arquitetura backend, per
 
 ## Acesso à aplicação
 
-- **Deploy em produção:** https://consultas-medicas-api.onrender.com/
-- **Swagger:** https://consultas-medicas-api.onrender.com/api/docs/
+- **API em produção (Swagger):** https://consultas-medicas-api.onrender.com/api/docs/
 - **Redoc:** https://consultas-medicas-api.onrender.com/api/redoc/
 - **Schema OpenAPI:** https://consultas-medicas-api.onrender.com/api/schema/
 

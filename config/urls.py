@@ -26,6 +26,7 @@ urlpatterns = [
     # Rotas da API
     path("api/", include("professionals.urls")),
     path("api/", include("appointments.urls")),
+    path("api/", include("payments.urls")),
 
     # Autenticação
     path("api/token/", PublicObtainAuthToken.as_view(), name="api_token"),

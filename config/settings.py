@@ -49,6 +49,7 @@ INSTALLED_APPS = [
     # Aplicativos do projeto
     'professionals',
     'appointments',
+    'payments',
 ]
 
 MIDDLEWARE = [
@@ -111,6 +112,11 @@ DATABASES = {
     }
 }
 
+if env.bool("TESTING", default=False):
+    DATABASES["default"] = {
+        "ENGINE": "django.db.backends.sqlite3",
+        "NAME": ":memory:",
+    }
 
 # Password validation
 # https://docs.djangoproject.com/en/5.2/ref/settings/#auth-password-validators
